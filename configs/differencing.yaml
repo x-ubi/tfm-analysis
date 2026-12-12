@@ -1,0 +1,241 @@
+# Differencing study: foundation models
+# forecast first differences (difference_lag: 1) or seasonal differences (difference_lag:
+# season, the task's seasonality), and the forecasts are integrated back to the original
+# scale before scoring (runner._dispatch_model). Point forecasts only: cumulated quantiles
+# are not quantiles, so quantile columns are dropped for the differenced variants.
+# Same tasks, horizons and rolling origins as configs/timesfm_config.yaml; the undifferenced
+# timesfm_2p5_ctx1024 repeats that run and must reproduce it (acceptance check).
+
+project:
+  seed: 42
+  data_dir: data
+  outputs_dir: outputs/differencing
+  # Window k ends k * horizon steps before the series end (stride = horizon).
+  n_windows: 20
+
+# Lag presets shared across datasets (resolved by YAML anchors; not read directly).
+lag_presets:
+  m4_hourly: &m4_hourly_lags [
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+    25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
+    72, 96, 120, 144, 168,
+  ]
+  hourly: &hourly_lags [
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+    25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
+    72, 96, 168, 336, 720,
+  ]
+  quarter_hourly: &quarter_hourly_lags [
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+    48, 72, 96, 192, 288, 672, 1344,
+  ]
+  ten_minutely: &ten_minutely_lags [
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+    36, 48, 72, 144, 288, 1008,
+  ]
+  daily: &daily_lags [
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    21, 28, 30, 60, 90, 180, 365,
+  ]
+  weekly: &weekly_lags [1, 2, 3, 4, 5, 6, 7, 8, 13, 26, 52, 104]
+
+# Same tasks, loaders and full panels as configs/experiment.yaml.
+datasets:
+  - name: m4_hourly
+    loader: m4_hourly
+    group: Hourly
+    horizon: 48
+    seasonality: 24
+    freq: 1
+    time_freq: h
+    expected_n_series: 414
+    series_limit: null
+    # Shortest series has 748 points: 10 windows leave >= 268 training points.
+    n_windows: 10
+    features:
+      lags: *m4_hourly_lags
+      train_row_cap: 200000
+  - name: ett_h1_h48
+    loader: long_horizon2
+    group: ETTh1
+    horizon: 48
+    seasonality: 24
+    freq: h
+    time_freq: h
+    expected_n_series: 7
+    series_limit: null
+    features:
+      lags: *hourly_lags
+      train_row_cap: 200000
+  - name: ett_h1_h96
+    loader: long_horizon2
+    group: ETTh1
+    horizon: 96
+    seasonality: 24
+    freq: h
+    time_freq: h
+    expected_n_series: 7
+    series_limit: null
+    features:
+      lags: *hourly_lags
+      train_row_cap: 200000
+  - name: ett_h2_h48
+    loader: long_horizon2
+    group: ETTh2
+    horizon: 48
+    seasonality: 24
+    freq: h
+    time_freq: h
+    expected_n_series: 7
+    series_limit: null
+    features:
+      lags: *hourly_lags
+      train_row_cap: 200000
+  - name: ett_m1_h48
+    loader: long_horizon2
+    group: ETTm1
+    horizon: 48
+    seasonality: 96
+    freq: 15min
+    time_freq: 15min
+    expected_n_series: 7
+    series_limit: null
+    features:
+      lags: *quarter_hourly_lags
+      train_row_cap: 200000
+  - name: ett_m2_h48
+    loader: long_horizon2
+    group: ETTm2
+    horizon: 48
+    seasonality: 96
+    freq: 15min
+    time_freq: 15min
+    expected_n_series: 7
+    series_limit: null
+    features:
+      lags: *quarter_hourly_lags
+      train_row_cap: 200000
+  - name: ecl_h48
+    loader: long_horizon2
+    group: ECL
+    horizon: 48
+    seasonality: 24
+    freq: h
+    time_freq: h
+    expected_n_series: 321
+    series_limit: null
+    features:
+      lags: *hourly_lags
+      train_row_cap: 200000
+  - name: traffic_h48
+    loader: long_horizon2
+    group: TrafficL
+    horizon: 48
+    seasonality: 24
+    freq: h
+    time_freq: h
+    expected_n_series: 862
+    series_limit: null
+    features:
+      lags: *hourly_lags
+      train_row_cap: 200000
+  - name: weather_h48
+    loader: long_horizon2
+    group: Weather
+    horizon: 48
+    seasonality: 144
+    freq: 10min
+    time_freq: 10min
+    expected_n_series: 21
+    series_limit: null
+    features:
+      lags: *ten_minutely_lags
+      train_row_cap: 200000
+  - name: exchange_h48
+    loader: long_horizon2
+    group: Exchange
+    horizon: 48
+    seasonality: 7
+    # FX is non-seasonal in the M4/MASE convention; a weekly scale would understate errors.
+    mase_seasonality: 1
+    freq: D
+    time_freq: D
+    expected_n_series: 8
+    series_limit: null
+    features:
+      lags: *daily_lags
+      train_row_cap: 200000
+  - name: ili_h48
+    loader: long_horizon2
+    group: ILI
+    horizon: 48
+    seasonality: 52
+    freq: W-TUE
+    time_freq: W-TUE
+    expected_n_series: 7
+    series_limit: null
+    # 966 weekly points: 10 windows leave >= 486 training points.
+    n_windows: 10
+    features:
+      lags: *weekly_lags
+      train_row_cap: 200000
+
+models:
+  seasonal_naive:
+    enabled: true
+    n_jobs: 16
+  timesfm_2p5_ctx1024:
+    enabled: true
+    runner: timesfm_2p5
+    model_id: google/timesfm-2.5-200m-pytorch
+    revision: 1d952420fba87f3c6dee4f240de0f1a0fbc790e3
+    per_core_batch_size: 64
+    max_context: 1024
+  timesfm_2p5_ctx1024_diff1:
+    enabled: true
+    runner: timesfm_2p5
+    model_id: google/timesfm-2.5-200m-pytorch
+    revision: 1d952420fba87f3c6dee4f240de0f1a0fbc790e3
+    per_core_batch_size: 64
+    max_context: 1024
+    difference_lag: 1
+  timesfm_2p5_ctx1024_sdiff:
+    enabled: true
+    runner: timesfm_2p5
+    model_id: google/timesfm-2.5-200m-pytorch
+    revision: 1d952420fba87f3c6dee4f240de0f1a0fbc790e3
+    per_core_batch_size: 64
+    max_context: 1024
+    difference_lag: season
+  timesfm_2p5_ctx16256_diff1:
+    enabled: true
+    runner: timesfm_2p5
+    model_id: google/timesfm-2.5-200m-pytorch
+    revision: 1d952420fba87f3c6dee4f240de0f1a0fbc790e3
+    per_core_batch_size: 64
+    max_context: 16256
+    difference_lag: 1
+  timesfm_2p5_ctx16256_sdiff:
+    enabled: true
+    runner: timesfm_2p5
+    model_id: google/timesfm-2.5-200m-pytorch
+    revision: 1d952420fba87f3c6dee4f240de0f1a0fbc790e3
+    per_core_batch_size: 64
+    max_context: 16256
+    difference_lag: season
+  chronos2_ctx8192_diff1:
+    enabled: true
+    runner: chronos2
+    model_id: amazon/chronos-2
+    revision: 29ec3766d36d6f73f0696f85560a422f50e8498c
+    context_length: 8192
+    batch_size: 100
+    difference_lag: 1
+  chronos2_ctx8192_sdiff:
+    enabled: true
+    runner: chronos2
+    model_id: amazon/chronos-2
+    revision: 29ec3766d36d6f73f0696f85560a422f50e8498c
+    context_length: 8192
+    batch_size: 100
+    difference_lag: season

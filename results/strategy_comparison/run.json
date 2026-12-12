@@ -1,0 +1,296 @@
+{
+  "generated_at_utc": "2026-12-02T22:20:45.808052+00:00",
+  "args": {
+    "mase_scales": "outputs/timesfm_config/metrics/mase_scales.csv",
+    "outputs_dir": "outputs/strategy_comparison",
+    "baseline": "seasonal_naive",
+    "n_boot": 2000,
+    "seed": 0,
+    "block_length": 3,
+    "timings": "outputs/strategy_comparison/timings.csv",
+    "exclude_datasets": []
+  },
+  "skipped_sources": [],
+  "evaluated_windows": {
+    "ecl_h48": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "ett_h1_h48": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "ett_h1_h96": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "ett_h2_h48": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "ett_m1_h48": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "ett_m2_h48": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "exchange_h48": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "ili_h48": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "m4_hourly": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "traffic_h48": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "weather_h48": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "pools": {
+    "default_pair": [
+      "tfm_default",
+      "chr_default"
+    ],
+    "cheap_pair": [
+      "tfm_default",
+      "chr_ctx2048"
+    ],
+    "default_trio": [
+      "tfm_default",
+      "chr_default",
+      "tabpfn"
+    ],
+    "long_pair": [
+      "tfm_long",
+      "chr_default"
+    ],
+    "long_trio": [
+      "tfm_long",
+      "chr_default",
+      "tabpfn"
+    ],
+    "lora_long_pair": [
+      "tfm_lora_long",
+      "chr_default"
+    ],
+    "lora_long_trio": [
+      "tfm_lora_long",
+      "chr_default",
+      "tabpfn"
+    ],
+    "both_ft_pair": [
+      "tfm_lora_long",
+      "chr_lora_long"
+    ],
+    "default_stats": [
+      "tfm_default",
+      "ets",
+      "theta"
+    ],
+    "default_chr_stats": [
+      "tfm_default",
+      "chr_default",
+      "ets",
+      "theta"
+    ],
+    "long_stats": [
+      "tfm_long",
+      "ets",
+      "theta"
+    ],
+    "long_chr_stats": [
+      "tfm_long",
+      "chr_default",
+      "ets",
+      "theta"
+    ],
+    "lora_long_stats": [
+      "tfm_lora_long",
+      "ets",
+      "theta"
+    ],
+    "lora_long_chr_stats": [
+      "tfm_lora_long",
+      "chr_default",
+      "ets",
+      "theta"
+    ],
+    "default_diff": [
+      "tfm_default",
+      "tfm_diff1",
+      "tfm_sdiff"
+    ],
+    "long_diff": [
+      "tfm_long",
+      "tfm_long_diff1",
+      "tfm_long_sdiff"
+    ],
+    "long_chr_diff": [
+      "tfm_long",
+      "chr_default",
+      "tfm_long_diff1",
+      "tfm_long_sdiff"
+    ],
+    "lora_long_diff": [
+      "tfm_lora_long",
+      "tfm_long_diff1",
+      "tfm_long_sdiff"
+    ],
+    "lora_long_chr_diff": [
+      "tfm_lora_long",
+      "chr_default",
+      "tfm_long_diff1",
+      "tfm_long_sdiff"
+    ],
+    "ctx_select": [
+      "tfm_ctx512",
+      "tfm_default",
+      "tfm_ctx2048",
+      "tfm_ctx4096",
+      "tfm_ctx8192",
+      "tfm_long"
+    ]
+  },
+  "headline_family": [
+    "long_vs_default",
+    "lora_vs_default",
+    "lora_long_vs_long",
+    "gain_default",
+    "gain_long",
+    "gain_lora_long",
+    "stats_added_default",
+    "stats_added_long",
+    "diff_added_default",
+    "diff_added_long",
+    "diff_added_lora_long",
+    "diff_added_long_pair",
+    "tabpfn_added_long"
+  ],
+  "headline_missing": [],
+  "git": {
+    "commit": "bead98e96ff71d1b515a9818b64f8b8c549e5beb"
+  }
+}

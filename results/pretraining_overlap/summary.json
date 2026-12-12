@@ -1,0 +1,114 @@
+{
+  "collection": "Salesforce/GiftEvalPretrain",
+  "checked_at_utc": "2026-12-01T05:17:33+00:00",
+  "collection_folders": 152,
+  "files": {
+    "cdc_fluview_ilinet": {
+      "bytes": 1283224,
+      "sha256": "feced2ce7f54344dc046060442fc9326d756164c840f7c0dc46042904807262c"
+    },
+    "traffic_hourly": {
+      "bytes": 59934920,
+      "sha256": "45b629b6ab752c076a8995bd92d7e787894848f372a5ef3fe77972e50b0af024"
+    },
+    "weather": {
+      "bytes": 171846176,
+      "sha256": "3a07cb464bbc224ba53fb228c9f46cdf2b7f36a3e236b87a2c77edb9e419d53e"
+    },
+    "oikolab_weather": {
+      "bytes": 3203032,
+      "sha256": "3e27904bbaf61243a95fc30a5566b266f7bbca282233710d40ae95014efa0991"
+    }
+  },
+  "ili": {
+    "pretraining_item": "national",
+    "pretraining_start": "1997-10-12",
+    "pretraining_end": "2023-10-22",
+    "pretraining_variates": 5,
+    "pretraining_weeks": 1359,
+    "benchmark_series": 7,
+    "matched_series": 5,
+    "matched_names": [
+      "% WEIGHTED ILI",
+      "%UNWEIGHTED ILI",
+      "ILITOTAL",
+      "NUM. OF PROVIDERS",
+      "OT"
+    ],
+    "test_weeks": 480,
+    "test_weeks_inside_pretraining_file": 480
+  },
+  "traffic": {
+    "pretraining_series": 862,
+    "pretraining_length": 17376,
+    "pretraining_start": [
+      "2015-01-01 00:00:00"
+    ],
+    "benchmark_series": 862,
+    "benchmark_length": 17544,
+    "offset": 0,
+    "benchmark_observations_inside_pretraining_file": [
+      0,
+      17375
+    ],
+    "benchmark_observations_after_pretraining_file": 168,
+    "matched_series": 862,
+    "distinct_pretraining_series_matched": 862,
+    "largest_abs_difference": 2.975463864185457e-08,
+    "windows_fully_inside": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "windows_partly_inside": [
+      3
+    ],
+    "windows_outside": [
+      0,
+      1,
+      2
+    ]
+  },
+  "weather": {
+    "benchmark": {
+      "series": 21,
+      "frequency": "10min",
+      "length": 52695,
+      "first": "2020-01-01 00:10:00",
+      "last": "2021-01-01 00:00:00"
+    },
+    "weather": {
+      "series": 3010,
+      "frequencies": [
+        "D"
+      ],
+      "first_start": "1970-01-01 00:00:00",
+      "last_start": "1970-01-01 00:00:00",
+      "shortest": 1302,
+      "longest": 65951
+    },
+    "oikolab_weather": {
+      "series": 8,
+      "frequencies": [
+        "H"
+      ],
+      "first_start": "2010-01-01 00:00:00",
+      "last_start": "2010-01-01 00:00:00",
+      "shortest": 100057,
+      "longest": 100057
+    }
+  }
+}

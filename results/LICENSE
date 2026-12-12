@@ -1,0 +1,12 @@
+Copyright (c) 2026 Jan Budziński
+
+The archived results in this directory (forecasts, metrics, run metadata, analysis
+tables and logs) are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Exception: the observed values of the evaluated datasets (M4 Hourly, ETTh1, ETTh2,
+ETTm1, ETTm2, ECL, Traffic, Weather, Exchange and ILI), which the forecast files
+contain in their `y_true` columns, are not covered by this license. They remain
+subject to the terms of the original datasets.

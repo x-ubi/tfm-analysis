@@ -1,0 +1,31 @@
+[project]
+name = "timestransfer-finetune"
+version = "0.1.0"
+description = "Fine-tuning study of the thesis: LoRA fine-tuning of TimesFM 2.5 (HF Transformers + PEFT) and Chronos-2 (Chronos2Pipeline.fit), isolated from the benchmark environment."
+requires-python = ">=3.12,<3.13"
+# torch matches the benchmark environment; transformers is newer than the benchmark's
+# 4.57.6 because TimesFm2_5ModelForPrediction is not in that release. The benchmark code in
+# ../src (data loading, splits, metrics) needs numpy, pandas, pyyaml and datasetsforecast (dataset loaders).
+dependencies = [
+  "torch==2.12.1",
+  "chronos-forecasting==2.3.2",
+  "datasetsforecast>=1.0.0,<2.0.0",
+  "transformers>=5,<6",
+  "peft>=0.15,<1",
+  "accelerate>=1.1,<2",
+  "numpy>=1.26,<3.0",
+  "pandas>=2.2,<3.0",
+  "pyarrow>=15.0,<23.0",
+  "pyyaml>=6.0.1,<7.0",
+  "safetensors>=0.5.3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.2,<9.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["../src", "."]
